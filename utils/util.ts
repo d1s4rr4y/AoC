@@ -94,6 +94,14 @@ export async function wait(ms: number) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/**
+ * Number of puzzles in a given Advent of Code year: 25 up to 2024,
+ * 12 from 2025 onwards.
+ */
+export function getPuzzleCount(year: number) {
+    return year >= 2025 ? 12 : 25;
+}
+
 export function getLatestPuzzleDate(asOf = new Date()) {
     const asUTC = new Date(
         asOf.getTime() + asOf.getTimezoneOffset() * 60 * 1000,
@@ -102,8 +110,11 @@ export function getLatestPuzzleDate(asOf = new Date()) {
     const isDecember = asEST.getMonth() === 11;
     const currentYear = asEST.getFullYear();
     const latestPuzzleYear = isDecember ? currentYear : currentYear - 1;
+    const puzzleCount = getPuzzleCount(latestPuzzleYear);
     const currentDay = asEST.getDate();
-    const latestPuzzleDay = isDecember ? Math.min(currentDay, 25) : 25;
+    const latestPuzzleDay = isDecember
+        ? Math.min(currentDay, puzzleCount)
+        : puzzleCount;
     return { day: latestPuzzleDay, year: latestPuzzleYear };
 }
 
