@@ -1,6 +1,7 @@
 /**
  * Scaffold a day: copies templates/YYYY/DD.ts to years/<YEAR>/<DD>.ts and creates
- * empty inputs/<YEAR>/<DD>.txt and <DD>.sample.txt files.
+ * empty inputs/<YEAR>/<DD>.txt, <DD>.sample.txt and <DD>.sample.a.txt
+ * (sample answers: line 1 = part 1, line 2 = part 2) files.
  * Existing non-empty files are never overwritten.
  *
  * Usage: npm run new [-- <day> [year]]   (defaults to the latest puzzle)
@@ -38,7 +39,7 @@ async function main() {
         console.log(`Skipped ${path.relative(root, solutionPath)} (already has code)`);
     }
 
-    for (const name of [`${dd}.txt`, `${dd}.sample.txt`]) {
+    for (const name of [`${dd}.txt`, `${dd}.sample.txt`, `${dd}.sample.a.txt`]) {
         const inputPath = path.join(inputDir, name);
         if (!existsSync(inputPath)) {
             await fs.writeFile(inputPath, "");
