@@ -411,12 +411,12 @@ export function max<T>(
     getAllIndexes = false,
 ) {
     let maxIndex = -1;
-    let maxValue = Number.MIN_VALUE;
+    let maxValue = -Infinity;
     let maxElem: T | undefined = undefined;
     let allIndexes: number[] = [];
     for (let i = 0; i < arr.length; ++i) {
         const num = toNumber(arr[i]);
-        if (num > maxValue) {
+        if (num > maxValue || (maxIndex === -1 && num === maxValue)) {
             maxIndex = i;
             maxValue = num;
             maxElem = arr[i];
@@ -446,12 +446,12 @@ export function min<T>(
     getAllIndexes = false,
 ) {
     let minIndex = -1;
-    let minValue = Number.MAX_VALUE;
+    let minValue = Infinity;
     let minElem: T | undefined = undefined;
     const allIndexes: number[] = [];
     for (let i = 0; i < arr.length; ++i) {
         const num = toNumber(arr[i]);
-        if (num < minValue) {
+        if (num < minValue || (minIndex === -1 && num === minValue)) {
             minIndex = i;
             minValue = num;
             minElem = arr[i];
